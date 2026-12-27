@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>举报课表</title><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/style.css">
+<script src="/hant.js"></script>
+<style>
+main{padding-top:48px;gap:10px}
+fieldset{border:0;padding:0;margin:18px 0 24px;background:var(--card);border-radius:26px;overflow:hidden}
+legend{position:absolute;clip-path:inset(50%)}
+label{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 20px;cursor:pointer}
+label+label{box-shadow:inset 20px 0 0 var(--card),inset 0 1px 0 var(--line)}
+input{appearance:none;width:22px;height:22px;border:2px solid var(--line);border-radius:50%;margin:0}
+input:checked{border:7px solid var(--tint)}
+#done{display:none}.sent form,.sent #ask{display:none}.sent #done{display:grid;gap:10px}
+#status{margin-top:14px;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+  <div id="ask"><h1>举报这份课表</h1><p style="margin-top:10px">开发者会核实内容，<span class="k">如有违规将停用</span><span class="k">这个链接。</span><span class="k">分享者不会知道举报人是谁。</span></p></div>
+  <form id="f">
+    <fieldset><legend>举报原因</legend>
+      <label>辱骂或骚扰<input type="radio" name="r" value="abuse"></label>
+      <label>色情低俗<input type="radio" name="r" value="sexual"></label>
+      <label>泄露他人隐私<input type="radio" name="r" value="privacy"></label>
+      <label>其他<input type="radio" name="r" value="other"></label>
+    </fieldset>
+    <button class="btn" disabled>提交举报</button>
+    <p id="status" role="alert"></p>
+  </form>
+  <div id="done" role="status"><h1>已收到举报</h1><p>感谢反馈，开发者会尽快核实。</p></div>
+</main>
+<script>window.localizePage&&localizePage()</script>
+<script>
+(function(){
+  // 编号放在 # 后面，不进请求地址和服务器日志。
+  var id=location.hash.slice(1),f=document.getElementById("f"),button=f.querySelector("button"),status=document.getElementById("status");
+  var valid=/^[1-9A-HJ-NP-Za-km-z]{10}$/.test(id);
+  // 按标点分段，每段不在中间换行。对照表没有加载时照常显示简体。
+  function say(text){
+    if(window.localized)text=localized(text);
+    status.replaceChildren.apply(status,(text.match(/[^，。]+[，。]/g)||[]).map(function(part){
+      var span=document.createElement("span");span.className="k";span.textContent=part;return span;
+    }));
+  }
+  f.onchange=function(){button.disabled=!valid};
+  if(!valid)say("没有找到要举报的课表。请打开分享链接，选择页面底部的“举报”。");
+  f.onsubmit=function(e){
+    e.preventDefault();
+    var reason=(f.querySelector("input:checked")||{}).value;
+    if(!valid||!reason)return;
+    button.disabled=true;say("");
+    fetch("/api/v1/shares/"+id+"/reports",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({reason:reason}),referrerPolicy:"no-referrer"})
+      .then(function(r){
+        if(r.status===204){document.body.className="sent";return}
+        say(r.status===404?"这个链接已失效，无需举报。":r.status===429?"提交次数过多，请稍后再试。":"无法提交举报，请稍后再试。");
+        button.disabled=false;
+      },function(){say("无法提交举报，请检查网络连接后重试。");button.disabled=false});
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="课表分享">
+<meta property="og:description" content="用 iPhone 或 iPad 打开即可查看。">
+<!-- 「信息」里的链接预览：先显示图，视频下载完自动循环播放，所以视频第一帧和图是同一个画面。图标、图、视频合计不能超过 10 MB。 -->
+<meta property="og:image" content="https://classwith.me/card.jpg">
+<meta property="og:image:width" content="1260">
+<meta property="og:image:height" content="840">
+<meta property="og:video" content="https://classwith.me/og.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1260">
+<meta property="og:video:height" content="840">
+<!-- App Clip 卡片自动弹出（SS-11）。 -->
+<meta name="apple-itunes-app" content="app-id=6760183291, app-clip-bundle-id=com.hao941.StraightA.Clip, app-clip-display=card">
+<title>课表分享</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/hant.js"></script>
+<style>
+main{position:relative;padding:0}
+.hero{position:relative;aspect-ratio:3/2;background:#6b50e6 url(/card.jpg) center/cover}
+.tint{display:none;position:fixed;top:0;left:0;right:0;height:6px;background:#9791f5;z-index:1}
+@media(max-width:479px){body.tinted .tint{display:block}}
+.body{flex:1;display:flex;flex-direction:column;padding:28px 28px 0}
+.copy{display:grid;gap:10px}
+.actions{display:grid;gap:18px;margin-top:26px}
+.hint{display:flex;align-items:center;gap:12px;font-size:15px}
+.hint svg{flex:none;color:var(--tint)}
+.link{font-size:15px;color:var(--text);-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
+.pointer{position:absolute;right:24px;top:18px;color:#fff;text-align:right}
+.pointer>svg{display:block;width:clamp(44px,15vw,58px);height:auto;margin:0 0 6px auto}
+.pointer strong{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:clamp(16px,5vw,20px);line-height:1.4}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+.help{margin-top:28px}
+summary{cursor:pointer;-webkit-tap-highlight-color:transparent;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:translateY(0) rotate(45deg);margin:6px 4px 0}
+details[open]:not(.folded) summary::after{transform:translateY(5px) rotate(-135deg)}
+/* 答案上方的间距放在 ::before 里，写成 padding 收拢时会剩 8px。 */
+.answer{display:grid;grid-template-rows:1fr;overflow:hidden}
+.folded .answer{grid-template-rows:0fr;opacity:0}
+.answer p{min-height:0;overflow:hidden;font-size:15px}
+.answer p::before{content:"";display:block;height:8px}
+@media(prefers-reduced-motion:no-preference){
+summary::after{transition:transform .3s ease}
+.answer{transition:grid-template-rows .3s ease,opacity .3s ease}
+}
+.scan{display:none;justify-items:center;gap:18px;margin-top:26px}
+.scan svg[viewBox]{display:block}
+#qr svg{box-sizing:content-box;width:264px;height:264px;border-radius:16px;background:#fff;padding:12px}
+[data-for]{display:none}
+body[data-env=safari] [data-for~=safari],body[data-env=wechat] [data-for~=wechat],body[data-env=copy] [data-for~=copy],body[data-env=desktop] [data-for~=desktop],body[data-env=other] [data-for~=other]{display:revert}
+body[data-env=wechat] .actions,body[data-env=copy] .actions,body[data-env=other] .actions{display:grid}
+body[data-env=copy] .hint[data-for~=copy]{display:flex}
+body[data-env=desktop].has-link .scan{display:grid}
+body[data-env=wechat] #copy{background:var(--card);color:var(--tint)}
+@media(min-width:480px){main{padding-top:40px}.hero{border-radius:28px}.pointer{top:58px}}
+/* 电脑上左右分栏。插图和卡片头图一样，左边和下边切到画面外。 */
+@media(min-width:800px){
+body[data-env=desktop]{display:grid;grid-template:1fr auto/1fr 1fr;align-items:stretch}
+body[data-env=desktop] main{display:contents}
+body[data-env=desktop] .hero{grid-area:1/1/3/2;aspect-ratio:auto;border-radius:0;background:url(/cat.svg) left bottom/min(82%,88vh) auto no-repeat,linear-gradient(to top,#5B19D9 0%,#612ADE 12.5%,#6536E2 25%,#6B48E8 37.5%,#7055EB 50%,#7861ED 62.5%,#8372F0 75%,#8E83F3 87.5%,#9791F5 100%)}
+body[data-env=desktop] .body{grid-area:1/2;justify-content:center;padding:48px clamp(48px,8vw,140px) 0}
+body[data-env=desktop] footer{grid-area:2/2;justify-self:start;padding:24px clamp(48px,8vw,140px)}
+body[data-env=desktop] footer a{padding:12px 0}
+body[data-env=desktop] h1{font-size:40px}
+body[data-env=desktop] .copy p{font-size:19px}
+body[data-env=desktop] .scan{justify-items:start;gap:24px;margin-top:36px}
+}
+@media(min-width:800px) and (prefers-color-scheme:light){#qr svg{padding:0;border-radius:0}}
+</style>
+</head>
+<body data-env="other">
+<div class="tint" aria-hidden="true"></div>
+<!-- 图标都是自己画的线条图形，不用 Safari 和相机的 App 图标。 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9.6"/><path d="M16.4 7.6l-2.7 6.1-6.1 2.7 2.7-6.1z"/><path d="M10.3 10.3l3.4 3.4-6.1 2.7z" fill="currentColor"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.4 7h2.9l1.5-2.3h6.4L16.7 7h2.9A2.4 2.4 0 0 1 22 9.4v7.7a2.4 2.4 0 0 1-2.4 2.4H4.4A2.4 2.4 0 0 1 2 17.1V9.4A2.4 2.4 0 0 1 4.4 7z"/><circle cx="12" cy="13" r="3.7"/></symbol>
+</svg>
+<main>
+  <div class="hero" role="img" aria-label="一只小猫在挥手"></div>
+  <div class="body">
+    <div class="copy">
+      <h1>你收到了一份课表</h1>
+      <p data-for="safari">轻点卡片上的<span class="k">“查看”，</span><span class="k">无需安装 App。</span></p>
+      <p data-for="wechat copy">请在 Safari 中查看。</p>
+      <p data-for="desktop">请用 iPhone 或 iPad 查看。</p>
+      <p data-for="other">请用 iPhone 或 iPad <span class="k">打开这个链接。</span></p>
+    </div>
+    <div class="scan">
+      <div id="qr" aria-label="这份课表的二维码" role="img"></div>
+      <p class="hint"><svg width="26" height="26" aria-hidden="true"><use href="#camera"/></svg>打开相机，对准二维码。</p>
+    </div>
+    <div class="actions" data-for="wechat copy other">
+      <button class="btn" id="copy" type="button">复制链接</button>
+      <p class="link" id="link" hidden></p>
+      <p class="hint" data-for="copy"><svg width="30" height="30" aria-hidden="true"><use href="#compass"/></svg><span><span class="k">打开 Safari，</span><span class="k">长按地址栏，</span><span class="k">选择“粘贴并前往”。</span></span></p>
+    </div>
+    <div class="help" data-for="safari">
+      <details><summary>没有看到卡片？</summary><div class="answer"><p>回到页面顶部并下拉，<span class="k">轻点横幅中的“打开”。</span><span class="k">如果没有显示课表，</span>请先<a class="k" href="https://apps.apple.com/app/id6760183291">更新满绩课表</a>。</p></div></details>
+      <details><summary>显示“分享链接已失效”？</summary><div class="answer"><p>分享的课表只保留 <span class="k">72 小时，</span><span class="k">请让对方重新分享。</span></p></div></details>
+    </div>
+  </div>
+  <div class="pointer" data-for="wechat">
+    <svg viewBox="0 0 76 72" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 67C38 54 50 34 55 7"/><path d="M40.4 18.4L55 7l9.2 16"/></svg>
+    <strong>轻点右上角的菜单</strong>
+    <strong>选择<svg width="22" height="22" aria-hidden="true"><use href="#compass"/></svg>用默认浏览器打开</strong>
+  </div>
+</main>
+<footer><a href="/report" id="report">举报</a></footer>
+<script>window.localizePage&&localizePage()</script>
+<script src="/vendor/qrcode.js"></script>
+<script src="/qr-figure.js"></script>
+<script>
+(function(){
+  // 对照表没有加载时照常显示简体。
+  var say=window.localized||function(text){return text};
+  // 二维码中央的图案，由 /qr-figure.js 提供：16×16，两个像素正好是二维码的一格。改大会用光纠错，扫不出来。
+  var FIGURE=window.QR_FIGURE||[];
+  function drawQR(qr){
+    var n=qr.getModuleCount(),origin=(n-8)/2,pixels=[],d="";
+    FIGURE.forEach(function(row,y){for(var x=0;x<16;x++)if(row[x]==="X")pixels.push([origin+x/2,origin+y/2])});
+    // 碰到图案或离它不到一格的格子留白，否则图案会和旁边的方块连成一片。
+    function clear(row,column){
+      return pixels.some(function(p){return Math.abs(p[0]-column-.25)<1.5&&Math.abs(p[1]-row-.25)<1.5});
+    }
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(qr.isDark(r,c)&&!clear(r,c))d+="M"+c+" "+r+"h1v1h-1z";
+    pixels.forEach(function(p){d+="M"+p[0]+" "+p[1]+"h.5v.5h-.5z"});
+    return '<svg viewBox="0 0 '+n+" "+n+'" xmlns="http://www.w3.org/2000/svg"><path d="'+d+'"/></svg>';
+  }
+  // 页面对所有编号都一样，环境和编号都在这里判断，不请求任何服务（SS-11）。
+  var ALPHABET="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  var id=location.pathname.slice(1);
+  var valid=id.length===10&&id.split("").every(function(c){return ALPHABET.indexOf(c)>=0});
+  // 二维码和复制的都是规范地址，不带查询参数和片段。
+  var link=valid?"https://classwith.me/"+id:null;
+  var u=navigator.userAgent;
+  // iPadOS 的 Safari 默认用电脑版 UA，按触屏把它归为 iPad。
+  var ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+  var mobile=ios||/Android|Mobi|HarmonyOS/i.test(u);
+  // 只有微信确定有「用默认浏览器打开」的菜单；QQ 打开这个域名时没有菜单，其他 App 不确定，一律引导复制链接。
+  var wechat=/MicroMessenger/i.test(u);
+  var notSafari=/QQ\/|QQTheme|Weibo|DingTalk|Lark|Feishu|xhsdiscover|aweme|NewsArticle|AlipayClient|CriOS|FxiOS|EdgiOS|OPiOS|MQQBrowser|UCBrowser|baidu|Quark/i.test(u);
+  var env=ios?(wechat?"wechat":notSafari?"copy":"safari"):mobile?"other":"desktop";
+  document.body.dataset.env=env;
+  if(link)document.body.classList.add("has-link");
+  if(link)document.getElementById("report").href="/report#"+id;
+  if(env==="desktop"&&link&&window.qrcode){
+    // 图案会盖掉一部分格子，靠最高一档纠错（H）补回来。
+    var qr=qrcode(0,"H");qr.addData(link);qr.make();
+    document.getElementById("qr").innerHTML=drawQR(qr);
+  }
+  // iPhone 的 Safari 里，状态栏和头图连成一片。iOS 26 起它从顶部的固定元素取色，更早的版本看 theme-color。
+  // 头图滑出屏幕后要让开。只改颜色它不会重新取，要把整条藏起来。
+  if(env==="safari"&&/iPhone|iPod/.test(u)){
+    var hero=document.querySelector(".hero"),theme=document.createElement("meta");
+    theme.name="theme-color";theme.media="(max-width:479px)";theme.content="#9791f5";
+    var tint=function(){
+      var on=hero.getBoundingClientRect().bottom>6;
+      document.body.classList.toggle("tinted",on);
+      if(on)document.head.appendChild(theme);else theme.remove();
+    };
+    window.addEventListener("scroll",tint,{passive:true});
+    tint();
+  }
+  // Safari 一关闭 details 就把内容藏掉，收起动画来不及播，所以先收拢再关闭。
+  document.querySelectorAll("details").forEach(function(item){
+    var closing;
+    item.classList.add("folded");
+    item.querySelector("summary").addEventListener("click",function(event){
+      event.preventDefault();
+      clearTimeout(closing);
+      if(item.open&&!item.classList.contains("folded")){
+        item.classList.add("folded");
+        closing=setTimeout(function(){item.open=false},matchMedia("(prefers-reduced-motion:reduce)").matches?0:300);
+      }else{
+        item.open=true;
+        void item.offsetHeight;
+        item.classList.remove("folded");
+      }
+    });
+    // 用 Safari 的页内查找也能打开它。
+    item.addEventListener("toggle",function(){if(item.open)item.classList.remove("folded")});
+  });
+  var button=document.getElementById("copy"),text=link||"https://classwith.me/";
+  button.onclick=function(){
+    // 只写链接：剪贴板里混进别的文字，粘贴到 Safari 就会变成搜索。
+    // 点击当下同步发起，否则有的浏览器会当成不是用户操作而拒绝。
+    var written;
+    try{written=navigator.clipboard.writeText(text)}catch(error){written=Promise.reject(error)}
+    written.then(function(){
+      button.textContent=say("已复制");
+    },function(){
+      // 内置浏览器可能不让写剪贴板，也没有地址栏，把链接摆出来让人长按复制。
+      var shown=document.getElementById("link");
+      shown.textContent=text;shown.hidden=false;
+      button.textContent=say("无法复制，请长按下方链接");
+    });
+  };
+})();
+</script>
+</body>
+</html>

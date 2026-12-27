@@ -1,0 +1,12 @@
+# 所有静态文件：不进搜索引擎，不带来源地址（SS-11）。
+/*
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+
+# 改开关后一分钟内生效（SS-10）。
+/status.json
+  Cache-Control: public, max-age=60

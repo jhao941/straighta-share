@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "straighta-share",
+  "main": "src/index.ts",
+  // 缺少不公开的词表和图片时中止，部署时还要求它们不是占位图，见 scripts/private-files.mjs
+  "build": { "command": "node scripts/private-files.mjs" },
+  "compatibility_date": "2026-10-01",
+  // workers.dev 在大陆直连不通（推送探针 2026-10-17 实测），只走自有域名。
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "classwith.me", "custom_domain": true }],
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    // 找不到的路径一律回落地页：/{编号} 和根路径共用 index.html（SS-11）。
+    "not_found_handling": "single-page-application",
+    // 写成数组后不再按 Sec-Fetch-Mode 判断，爬虫和 curl 打开落地页也不进 Worker（SS-11）。
+    // 链接预览的视频要能分段下载，静态文件做不到，由 Worker 代发（src/video.ts）。
+    "run_worker_first": ["/api/*", "/og.mp4"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "SHARES", "class_name": "ShareObject" },
+      { "name": "QUOTA", "class_name": "QuotaObject" },
+      { "name": "REPORTS", "class_name": "ReportInboxObject" },
+      { "name": "ADMIN", "class_name": "AdminObject" }
+    ]
+  },
+  // 免费版只能用 SQLite 存储的 Durable Object。
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ShareObject", "QuotaObject", "ReportInboxObject", "AdminObject"] }],
+  // 每 15 分钟检查一次新举报并推送（SS-15）。
+  "triggers": { "crons": ["*/15 * * * *"] },
+  // Worker 里的第二层限流（SS-06）；第一层是边缘规则，在控制台配置。
+  "ratelimits": [
+    { "name": "CREATE_LIMITER", "namespace_id": "2001", "simple": { "limit": 20, "period": 60 } },
+    { "name": "REPORT_LIMITER", "namespace_id": "2002", "simple": { "limit": 10, "period": 60 } }
+  ],
+  // 只保留代码在出错时写的错误类别；调用日志关闭，平台不记录请求地址和 IP（SS-07）。
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false }
+  }
+}

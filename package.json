@@ -1,0 +1,22 @@
+{
+  "name": "straighta-share",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "placeholders": "node scripts/private-files.mjs --use-placeholders",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "pretypecheck": "node scripts/private-files.mjs",
+    "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/private-files.mjs",
+    "test": "node --test test/*.test.ts",
+    "e2e": "node scripts/local-e2e.mjs",
+    "sweep": "node scripts/sweep.mjs"
+  },
+  "devDependencies": {
+    "qrcode-generator": "2.0.4",
+    "typescript": "5.9.3",
+    "wrangler": "4.149.0"
+  }
+}

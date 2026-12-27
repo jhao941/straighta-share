@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["A4T4WK979X.com.hao941.StraightA"],
+        "components": [
+          { "/": "/api/*", "exclude": true, "comment": "接口不是课表链接" },
+          { "/": "/report*", "exclude": true, "comment": "举报页" },
+          { "/": "/robots.txt", "exclude": true, "comment": "恰好也是 10 个字符" },
+          { "/": "/index.html", "exclude": true, "comment": "恰好也是 10 个字符" },
+          { "/": "/??????????", "comment": "10 个字符的路径；编号是否合法由 App 判断（OL-01）" }
+        ]
+      }
+    ]
+  },
+  "appclips": {
+    "apps": ["A4T4WK979X.com.hao941.StraightA.Clip"]
+  }
+}

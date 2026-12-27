@@ -1,0 +1,18 @@
+// 占位图案：方块里的问号。格式见 public/index.html。
+window.QR_FIGURE=[
+  "..XXXXXXXXXXXX..",
+  ".XXXXXXXXXXXXXX.",
+  "XXXXXXXXXXXXXXXX",
+  "XXXXX......XXXXX",
+  "XXXX........XXXX",
+  "XXXX..XXXX..XXXX",
+  "XXXX..XXXX..XXXX",
+  "XXXXXXXXXX..XXXX",
+  "XXXXXXXX...XXXXX",
+  "XXXXXXX...XXXXXX",
+  "XXXXXXX..XXXXXXX",
+  "XXXXXXXXXXXXXXXX",
+  "XXXXXXX..XXXXXXX",
+  "XXXXXXX..XXXXXXX",
+  ".XXXXXXXXXXXXXX.",
+  "..XXXXXXXXXXXX.."];

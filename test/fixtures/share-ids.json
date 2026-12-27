@@ -1,0 +1,5 @@
+{
+  "comment": "分享编号的接受与拒绝例子。App 的 OL-01 测试用同一份；SS-12 另记：含 0 的 10 位路径会匹配系统规则，再由 OL-01 拒绝。",
+  "accept": ["a7Kq2ZxP9m", "1111111111", "zzzzzzzzzz", "ABCDEFGHJK", "9xYwV8uT7s"],
+  "reject": ["", "a7Kq2ZxP9", "a7Kq2ZxP9mm", "a7Kq2ZxP90", "a7Kq2ZxP9O", "a7Kq2ZxP9I", "a7Kq2ZxP9l", "a7Kq2ZxP9-", "a7Kq2ZxP9 ", "a7Kq2ZxP9é", "robots.txt"]
+}

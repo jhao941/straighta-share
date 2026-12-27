@@ -1,0 +1,15 @@
+# APNs 私钥只放 Cloudflare secret，任何 .p8 都不能进仓库
+*.p8
+.dev.vars*
+.env*
+node_modules/
+.wrangler/
+.DS_Store
+
+# 线上用的词表和图片不公开，见 README「不公开的文件」
+src/blocked-words.ts
+public/card.jpg
+public/cat.svg
+public/icon.png
+public/og.mp4
+public/qr-figure.js
